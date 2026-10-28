@@ -1,3 +1,5 @@
+@let t = text();
+
 <div class="form-wrapper flex flex-col">
 
   <!-- STEPPER -->
@@ -13,7 +15,7 @@
       </div>
 
       <span>
-        Basic information
+        {{ t.steps[0] }}
       </span>
 
     </div>
@@ -34,7 +36,7 @@
       </div>
 
       <span>
-        Languages
+        {{ t.steps[1] }}
       </span>
 
     </div>
@@ -54,7 +56,7 @@
       </div>
 
       <span>
-        Experience
+        {{ t.steps[2] }}
       </span>
 
     </div>
@@ -75,7 +77,7 @@
       </div>
 
       <span>
-        Avail
+        {{ t.steps[3] }}
       </span>
 
     </div>
@@ -98,16 +100,16 @@
 
       <div class="mb-5">
           <h2>
-            Basic information
+            {{ t.step1.title }}
           </h2>
           <span>
-            Step 1 of 4. Phone number is optional. Attach a resume and we'll fill in what we can below - you can still edit anything.
+            {{ t.step1.desc }}
           </span>
 
       </div>
 
       <div class="w-full rounded-xl border border-gray-200 flex flex-col p-5 mb-5">
-        <label for="#" class="text-sm font-semibold">Resume</label>
+        <label for="#" class="text-sm font-semibold">{{ t.step1.resume }}</label>
         <input type="file" class="border border-gray-200" name="" id="">
       </div>
 
@@ -118,13 +120,13 @@
               <div class="form-group">
         
                 <label>
-                  Prénom
+                  {{ t.step1.firstName.label }}
                 </label>
         
                 <input
                   type="text"
                   formControlName="firstName"
-                  placeholder="Votre prénom">
+                  [placeholder]="t.step1.firstName.placeholder">
         
         
                 <small
@@ -133,7 +135,7 @@
                     personalInfo.get('firstName')?.invalid
                   ">
         
-                  Le prénom est obligatoire.
+                  {{ t.step1.firstName.required }}
         
                 </small>
         
@@ -143,13 +145,13 @@
               <div class="form-group">
         
                 <label>
-                  Nom
+                  {{ t.step1.lastName.label }}
                 </label>
         
                 <input
                   type="text"
                   formControlName="lastName"
-                  placeholder="Votre nom">
+                  [placeholder]="t.step1.lastName.placeholder">
         
         
                 <small
@@ -158,7 +160,7 @@
                     personalInfo.get('lastName')?.invalid
                   ">
         
-                  Le nom est obligatoire.
+                  {{ t.step1.lastName.required }}
         
                 </small>
         
@@ -169,13 +171,13 @@
             <div class="form-group">
         
                 <label>
-                  Email
+                  {{ t.step1.email.label }}
                 </label>
         
                 <input
                   type="email"
                   formControlName="email"
-                  placeholder="Votre email">
+                  [placeholder]="t.step1.email.placeholder">
         
         
                 <small
@@ -184,7 +186,7 @@
                     personalInfo.get('email')?.invalid
                   ">
         
-                  L'email est obligatoire.
+                  {{ t.step1.email.required }}
         
                 </small>
         
@@ -195,25 +197,14 @@
             <div class="form-group">
         
                 <label>
-                  Phone <span class="text-sm text-gray-400">(Optional)</span>
+                  {{ t.step1.phone.label }} <span class="text-sm text-gray-400">{{ t.optional }}</span>
                 </label>
         
                 <input
-                  type="email"
-                  formControlName="firstName"
-                  placeholder="Votre prénom">
-        
-        
-                <small
-                  *ngIf="
-                    personalInfo.get('firstName')?.touched &&
-                    personalInfo.get('firstName')?.invalid
-                  ">
-        
-                  Le prénom est obligatoire.
-        
-                </small>
-        
+                  type="tel"
+                  formControlName="phone"
+                  [placeholder]="t.step1.phone.placeholder">
+
               </div>
           </div>
       </div>
@@ -223,22 +214,22 @@
             <div class="form-group">
         
                 <label>
-                  Country of residence
+                  {{ t.step1.country.label }}
                 </label>
         
                 <input
-                  type="email"
-                  formControlName="firstName"
-                  placeholder="Start typing or click to browse">
-        
-        
+                  type="text"
+                  formControlName="country"
+                  [placeholder]="t.step1.country.placeholder">
+
+
                 <small
                   *ngIf="
-                    personalInfo.get('firstName')?.touched &&
-                    personalInfo.get('firstName')?.invalid
+                    personalInfo.get('country')?.touched &&
+                    personalInfo.get('country')?.invalid
                   ">
-        
-                  Le prénom est obligatoire.
+
+                  {{ t.step1.country.required }}
         
                 </small>
         
@@ -256,7 +247,7 @@
           class="next"
           (click)="nextStep()">
 
-          Continuer
+          {{ t.continue }}
 
         </button>
 
@@ -282,13 +273,11 @@
   <!-- TITLE -->
   <div class="mb-8">
     <h2 class="text-2xl font-bold text-slate-900">
-      Languages
+      {{ t.step2.title }}
     </h2>
 
     <p class="mt-2 text-sm leading-6 text-slate-500">
-      Step 2 of 4. Select every language you speak.
-      Mark one or more as primary - primary languages skip
-      the proficiency question.
+      {{ t.step2.desc }}
     </p>
   </div>
 
@@ -300,7 +289,7 @@
       for="languageSearch"
       class="block mb-2 text-xs font-semibold uppercase text-slate-600"
     >
-      Search languages
+      {{ t.step2.searchLabel }}
     </label>
 
     <div class="relative  w-full
@@ -339,7 +328,7 @@
       <input
         id="languageSearch"
         type="text"
-        placeholder='Type to filter, e.g. "Spanish"'
+        [placeholder]="t.step2.searchPlaceholder"
         [(ngModel)]="languageSearch"
         [ngModelOptions]="{ standalone: true }"
 
@@ -426,7 +415,7 @@
             cursor-pointer
           "
         >
-          {{ language.name }}
+          {{ languageName(language.code) }}
         </label>
 
       </div>
@@ -474,28 +463,14 @@
         >
 
           <option value="">
-            Proficiency
+            {{ t.step2.proficiencyPlaceholder }}
           </option>
 
-          <option value="basic">
-            Basic
-          </option>
-
-          <option value="conversational">
-            Conversational
-          </option>
-
-          <option value="professional">
-            Professional
-          </option>
-
-          <option value="fluent">
-            Fluent
-          </option>
-
-          <option value="native">
-            Native / Bilingual
-          </option>
+          @for (level of t.step2.proficiencyLevels; track level.value) {
+            <option [value]="level.value">
+              {{ level.label }}
+            </option>
+          }
 
         </select>
 
@@ -539,7 +514,7 @@
               cursor-pointer
             "
           >
-            Primary
+            {{ t.step2.primary }}
           </label>
 
         </div>
@@ -579,7 +554,7 @@
       <path d="M12 16h.01"></path>
     </svg>
 
-    Please select at least one language.
+    {{ t.step2.error }}
 
   </div>
 
@@ -615,7 +590,7 @@
         active:scale-[0.98]
       "
     >
-      Back
+      {{ t.back }}
     </button>
 
 
@@ -647,7 +622,7 @@
         focus:ring-blue-100
       "
     >
-      Continue
+      {{ t.continue }}
     </button>
 
   </div>
@@ -669,11 +644,11 @@
   <!-- TITLE -->
   <div class="mb-8">
     <h2 class="text-2xl font-bold text-[#082675]">
-      Experience
+      {{ t.step3.title }}
     </h2>
 
     <p class="mt-1 text-sm text-slate-500">
-      Step 3 of 4.
+      {{ t.step3.desc }}
     </p>
   </div>
 
@@ -695,12 +670,12 @@
   >
 
     <p class="mb-4 text-sm font-semibold text-[#082675]">
-      Do you have customer-service or support experience?
+      {{ t.step3.supportQuestion }}
     </p>
 
     <div class="flex flex-wrap gap-3">
 
-      <!-- YES -->
+      @for (option of t.step3.supportOptions; track option.value) {
       <label
         class="
           flex
@@ -724,7 +699,7 @@
         <input
           type="radio"
           name="supportExperience"
-          value="yes"
+          [value]="option.value"
           [(ngModel)]="experience.supportExperience"
           [ngModelOptions]="{ standalone: true }"
           class="
@@ -735,92 +710,11 @@
         />
 
         <span class="text-sm font-medium text-slate-700">
-          Yes
+          {{ option.label }}
         </span>
 
       </label>
-
-
-      <!-- NO -->
-      <label
-        class="
-          flex
-          items-center
-          gap-2
-          min-h-10
-          px-4
-          rounded-lg
-          border
-          border-slate-200
-          cursor-pointer
-          transition
-
-          hover:bg-slate-50
-
-          has-[:checked]:border-[#082675]
-          has-[:checked]:bg-blue-50
-        "
-      >
-
-        <input
-          type="radio"
-          name="supportExperience"
-          value="no"
-          [(ngModel)]="experience.supportExperience"
-          [ngModelOptions]="{ standalone: true }"
-          class="
-            w-4
-            h-4
-            accent-[#082675]
-          "
-        />
-
-        <span class="text-sm font-medium text-slate-700">
-          No
-        </span>
-
-      </label>
-
-
-      <!-- CURRENTLY GAINING EXPERIENCE -->
-      <label
-        class="
-          flex
-          items-center
-          gap-2
-          min-h-10
-          px-4
-          rounded-lg
-          border
-          border-slate-200
-          cursor-pointer
-          transition
-
-          hover:bg-slate-50
-
-          has-[:checked]:border-[#082675]
-          has-[:checked]:bg-blue-50
-        "
-      >
-
-        <input
-          type="radio"
-          name="supportExperience"
-          value="gaining"
-          [(ngModel)]="experience.supportExperience"
-          [ngModelOptions]="{ standalone: true }"
-          class="
-            w-4
-            h-4
-            accent-[#082675]
-          "
-        />
-
-        <span class="text-sm font-medium text-slate-700">
-          Currently gaining experience
-        </span>
-
-      </label>
+      }
 
     </div>
 
@@ -847,20 +741,21 @@
     <div class="mb-5">
 
       <h3 class="text-sm font-semibold text-[#082675]">
-        Which kinds of work are you interested in?
+        {{ t.step3.workQuestion }}
       </h3>
 
       <p class="mt-1 text-xs text-slate-500">
-        Select every category that fits.
+        {{ t.step3.workHint }}
       </p>
 
     </div>
 
 
     <!-- ===================================== -->
-    <!-- TECHNICAL SUPPORT -->
+    <!-- CATEGORIES -->
     <!-- ===================================== -->
 
+    @for (category of t.step3.categories; track category.title) {
     <div class="mb-7">
 
       <h4
@@ -873,20 +768,20 @@
           text-slate-500
         "
       >
-        Technical Support
+        {{ category.title }}
       </h4>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3">
 
         <label
-          *ngFor="let item of technicalSupportOptions"
+          *ngFor="let item of category.options"
           class="flex items-center gap-2 cursor-pointer"
         >
 
           <input
             type="checkbox"
-            [checked]="isWorkSelected(item)"
-            (change)="toggleWork(item)"
+            [checked]="isWorkSelected(item.value)"
+            (change)="toggleWork(item.value)"
             class="
               w-4
               h-4
@@ -898,7 +793,7 @@
           />
 
           <span class="text-sm text-slate-700">
-            {{ item }}
+            {{ item.label }}
           </span>
 
         </label>
@@ -906,370 +801,7 @@
       </div>
 
     </div>
-
-
-
-    <!-- ===================================== -->
-    <!-- VIRTUAL ASSISTANCE -->
-    <!-- ===================================== -->
-
-    <div class="mb-7">
-
-      <h4
-        class="
-          mb-3
-          text-xs
-          font-semibold
-          uppercase
-          tracking-wide
-          text-slate-500
-        "
-      >
-        Virtual Assistance
-      </h4>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3">
-
-        <label
-          *ngFor="let item of virtualAssistanceOptions"
-          class="flex items-center gap-2 cursor-pointer"
-        >
-
-          <input
-            type="checkbox"
-            [checked]="isWorkSelected(item)"
-            (change)="toggleWork(item)"
-            class="
-              w-4
-              h-4
-              rounded
-              border-slate-300
-              accent-[#082675]
-              cursor-pointer
-            "
-          />
-
-          <span class="text-sm text-slate-700">
-            {{ item }}
-          </span>
-
-        </label>
-
-      </div>
-
-    </div>
-
-
-
-    <!-- ===================================== -->
-    <!-- E-COMMERCE -->
-    <!-- ===================================== -->
-
-    <div class="mb-7">
-
-      <h4
-        class="
-          mb-3
-          text-xs
-          font-semibold
-          uppercase
-          tracking-wide
-          text-slate-500
-        "
-      >
-        E-Commerce
-      </h4>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3">
-
-        <label
-          *ngFor="let item of ecommerceOptions"
-          class="flex items-center gap-2 cursor-pointer"
-        >
-
-          <input
-            type="checkbox"
-            [checked]="isWorkSelected(item)"
-            (change)="toggleWork(item)"
-            class="
-              w-4
-              h-4
-              rounded
-              border-slate-300
-              accent-[#082675]
-              cursor-pointer
-            "
-          />
-
-          <span class="text-sm text-slate-700">
-            {{ item }}
-          </span>
-
-        </label>
-
-      </div>
-
-    </div>
-
-
-
-    <!-- ===================================== -->
-    <!-- BACK OFFICE -->
-    <!-- ===================================== -->
-
-    <div class="mb-7">
-
-      <h4
-        class="
-          mb-3
-          text-xs
-          font-semibold
-          uppercase
-          tracking-wide
-          text-slate-500
-        "
-      >
-        Back Office
-      </h4>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3">
-
-        <label
-          *ngFor="let item of backOfficeOptions"
-          class="flex items-center gap-2 cursor-pointer"
-        >
-
-          <input
-            type="checkbox"
-            [checked]="isWorkSelected(item)"
-            (change)="toggleWork(item)"
-            class="
-              w-4
-              h-4
-              rounded
-              border-slate-300
-              accent-[#082675]
-              cursor-pointer
-            "
-          />
-
-          <span class="text-sm text-slate-700">
-            {{ item }}
-          </span>
-
-        </label>
-
-      </div>
-
-    </div>
-
-
-
-    <!-- ===================================== -->
-    <!-- CUSTOMER SUPPORT -->
-    <!-- ===================================== -->
-
-    <div class="mb-7">
-
-      <h4
-        class="
-          mb-3
-          text-xs
-          font-semibold
-          uppercase
-          tracking-wide
-          text-slate-500
-        "
-      >
-        Customer Support
-      </h4>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3">
-
-        <label
-          *ngFor="let item of customerSupportOptions"
-          class="flex items-center gap-2 cursor-pointer"
-        >
-
-          <input
-            type="checkbox"
-            [checked]="isWorkSelected(item)"
-            (change)="toggleWork(item)"
-            class="
-              w-4
-              h-4
-              rounded
-              border-slate-300
-              accent-[#082675]
-              cursor-pointer
-            "
-          />
-
-          <span class="text-sm text-slate-700">
-            {{ item }}
-          </span>
-
-        </label>
-
-      </div>
-
-    </div>
-
-
-
-    <!-- ===================================== -->
-    <!-- SALES & OUTREACH -->
-    <!-- ===================================== -->
-
-    <div class="mb-7">
-
-      <h4
-        class="
-          mb-3
-          text-xs
-          font-semibold
-          uppercase
-          tracking-wide
-          text-slate-500
-        "
-      >
-        Sales & Outreach
-      </h4>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3">
-
-        <label
-          *ngFor="let item of salesOptions"
-          class="flex items-center gap-2 cursor-pointer"
-        >
-
-          <input
-            type="checkbox"
-            [checked]="isWorkSelected(item)"
-            (change)="toggleWork(item)"
-            class="
-              w-4
-              h-4
-              rounded
-              border-slate-300
-              accent-[#082675]
-              cursor-pointer
-            "
-          />
-
-          <span class="text-sm text-slate-700">
-            {{ item }}
-          </span>
-
-        </label>
-
-      </div>
-
-    </div>
-
-
-
-    <!-- ===================================== -->
-    <!-- INDUSTRY SUPPORT -->
-    <!-- ===================================== -->
-
-    <div class="mb-7">
-
-      <h4
-        class="
-          mb-3
-          text-xs
-          font-semibold
-          uppercase
-          tracking-wide
-          text-slate-500
-        "
-      >
-        Industry Support
-      </h4>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3">
-
-        <label
-          *ngFor="let item of industryOptions"
-          class="flex items-center gap-2 cursor-pointer"
-        >
-
-          <input
-            type="checkbox"
-            [checked]="isWorkSelected(item)"
-            (change)="toggleWork(item)"
-            class="
-              w-4
-              h-4
-              rounded
-              border-slate-300
-              accent-[#082675]
-              cursor-pointer
-            "
-          />
-
-          <span class="text-sm text-slate-700">
-            {{ item }}
-          </span>
-
-        </label>
-
-      </div>
-
-    </div>
-
-
-
-    <!-- ===================================== -->
-    <!-- LANGUAGE SERVICES -->
-    <!-- ===================================== -->
-
-    <div class="mb-7">
-
-      <h4
-        class="
-          mb-3
-          text-xs
-          font-semibold
-          uppercase
-          tracking-wide
-          text-slate-500
-        "
-      >
-        Language Services
-      </h4>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3">
-
-        <label
-          *ngFor="let item of languageServicesOptions"
-          class="flex items-center gap-2 cursor-pointer"
-        >
-
-          <input
-            type="checkbox"
-            [checked]="isWorkSelected(item)"
-            (change)="toggleWork(item)"
-            class="
-              w-4
-              h-4
-              rounded
-              border-slate-300
-              accent-[#082675]
-              cursor-pointer
-            "
-          />
-
-          <span class="text-sm text-slate-700">
-            {{ item }}
-          </span>
-
-        </label>
-
-      </div>
-
-    </div>
+    }
 
 
 
@@ -1294,7 +826,7 @@
         />
 
         <span class="text-sm font-semibold text-[#082675]">
-          Other - describe the work you're looking for
+          {{ t.step3.otherLabel }}
         </span>
 
       </label>
@@ -1309,7 +841,7 @@
           [(ngModel)]="experience.otherDescription"
           [ngModelOptions]="{ standalone: true }"
           rows="4"
-          placeholder="Describe the kind of work you're looking for..."
+          [placeholder]="t.step3.otherPlaceholder"
           class="
             w-full
             resize-none
@@ -1347,7 +879,7 @@
     *ngIf="experienceError"
     class="mt-3 text-sm font-medium text-red-600"
   >
-    Please select at least one type of work.
+    {{ t.step3.error }}
   </p>
 
 
@@ -1379,7 +911,7 @@
         active:scale-[0.98]
       "
     >
-      Back
+      {{ t.back }}
     </button>
 
 
@@ -1405,7 +937,7 @@
         focus:ring-blue-100
       "
     >
-      Continue
+      {{ t.continue }}
     </button>
 
   </div>
@@ -1428,11 +960,11 @@
   <!-- HEADER -->
   <div class="mb-8">
     <h2 class="text-2xl font-bold text-[#082675]">
-      Availability
+      {{ t.step4.title }}
     </h2>
 
     <p class="mt-1 text-sm text-slate-500">
-      Step 4 of 4. Last step.
+      {{ t.step4.desc }}
     </p>
   </div>
 
@@ -1454,7 +986,7 @@
   >
 
     <p class="mb-4 text-sm font-semibold text-[#082675]">
-      Are you interested in remote work?
+      {{ t.step4.remoteQuestion }}
     </p>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1496,7 +1028,7 @@
         />
 
         <span class="text-sm font-medium text-slate-700">
-          Yes
+          {{ t.yes }}
         </span>
 
       </label>
@@ -1539,7 +1071,7 @@
         />
 
         <span class="text-sm font-medium text-slate-700">
-          No
+          {{ t.no }}
         </span>
 
       </label>
@@ -1574,7 +1106,7 @@
           for="schedulePreference"
           class="mb-2 block text-sm font-semibold text-[#082675]"
         >
-          Schedule preference
+          {{ t.step4.scheduleLabel }}
         </label>
 
         <select
@@ -1607,24 +1139,14 @@
         >
 
           <option value="">
-            Select an option
+            {{ t.step4.selectPlaceholder }}
           </option>
 
-          <option value="full-time">
-            Full-time
-          </option>
-
-          <option value="part-time">
-            Part-time
-          </option>
-
-          <option value="weekends">
-            Weekends
-          </option>
-
-          <option value="flexible">
-            Flexible
-          </option>
+          @for (option of t.step4.scheduleOptions; track option.value) {
+            <option [value]="option.value">
+              {{ option.label }}
+            </option>
+          }
 
         </select>
 
@@ -1638,7 +1160,7 @@
           for="shiftPreference"
           class="mb-2 block text-sm font-semibold text-[#082675]"
         >
-          Shift preference
+          {{ t.step4.shiftLabel }}
         </label>
 
         <select
@@ -1671,28 +1193,14 @@
         >
 
           <option value="">
-            Select an option
+            {{ t.step4.selectPlaceholder }}
           </option>
 
-          <option value="morning">
-            Morning
-          </option>
-
-          <option value="afternoon">
-            Afternoon
-          </option>
-
-          <option value="evening">
-            Evening
-          </option>
-
-          <option value="night">
-            Night
-          </option>
-
-          <option value="any">
-            Any shift
-          </option>
+          @for (option of t.step4.shiftOptions; track option.value) {
+            <option [value]="option.value">
+              {{ option.label }}
+            </option>
+          }
 
         </select>
 
@@ -1723,13 +1231,13 @@
       for="startDate"
       class="mb-2 block text-sm font-semibold text-[#082675]"
     >
-      When can you start?
+      {{ t.step4.startDate.label }}
     </label>
 
     <input
       id="startDate"
       type="text"
-      placeholder="e.g. Immediately, 2 weeks notice"
+      [placeholder]="t.step4.startDate.placeholder"
 
       [(ngModel)]="availability.startDate"
       [ngModelOptions]="{ standalone: true }"
@@ -1781,9 +1289,9 @@
       for="certifications"
       class="mb-2 block text-sm font-semibold text-[#082675]"
     >
-      Certifications
+      {{ t.step4.certificationsLabel }}
       <span class="font-normal text-slate-500">
-        (optional)
+        {{ t.optional }}
       </span>
     </label>
 
@@ -1867,8 +1375,7 @@
       />
 
       <span class="text-sm leading-5 text-slate-700">
-        I agree Seco Response may contact me about my application
-        and store my information to review for current and future opportunities.
+        {{ t.step4.agreeToContact }}
       </span>
 
     </label>
@@ -1905,10 +1412,10 @@
 
       <span class="text-sm leading-5 text-slate-700">
 
-        Also send me email alerts about new matching opportunities
+        {{ t.step4.emailAlerts }}
 
         <span class="text-slate-500">
-          (optional, unsubscribe anytime).
+          {{ t.step4.emailAlertsNote }}
         </span>
 
       </span>
@@ -1919,11 +1426,7 @@
     <!-- NOTICE -->
     <p class="mt-5 text-xs leading-5 text-slate-500">
 
-      Joining the Talent Network does not guarantee an interview,
-      placement, or employment.
-
-      If a project match arises, we will ask separately before
-      referring your profile to a partner agency.
+      {{ t.step4.notice }}
 
     </p>
 
@@ -1947,7 +1450,7 @@
       text-red-600
     "
   >
-    Please complete all required fields before submitting.
+    {{ t.step4.error }}
   </div>
 
 
@@ -1985,7 +1488,7 @@
         active:scale-[0.98]
       "
     >
-      Back
+      {{ t.back }}
     </button>
 
 
@@ -2017,7 +1520,7 @@
         focus:ring-blue-100
       "
     >
-      Submit Application
+      {{ t.step4.submit }}
     </button>
 
   </div>

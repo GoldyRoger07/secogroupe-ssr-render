@@ -19,8 +19,86 @@ export interface Seo {
   description: string;
 }
 
+/** Option d'une liste (select, radio, case à cocher) : `value` est stable, `label` est traduit. */
+export interface FormOption {
+  value: string;
+  label: string;
+}
+
+export interface FormField {
+  label: string;
+  placeholder: string;
+  required?: string;
+}
+
+/** Textes du formulaire d'inscription en 4 étapes (`MultiStepForm`). */
+export interface MultiStepFormContent {
+  steps: string[];
+  back: string;
+  continue: string;
+  optional: string;
+  yes: string;
+  no: string;
+
+  step1: {
+    title: string;
+    desc: string;
+    resume: string;
+    firstName: FormField;
+    lastName: FormField;
+    email: FormField;
+    phone: FormField;
+    country: FormField;
+  };
+
+  step2: {
+    title: string;
+    desc: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    proficiencyPlaceholder: string;
+    proficiencyLevels: FormOption[];
+    primary: string;
+    /** Nom affiché de chaque langue proposée, par code. */
+    languageNames: Record<string, string>;
+    error: string;
+  };
+
+  step3: {
+    title: string;
+    desc: string;
+    supportQuestion: string;
+    supportOptions: FormOption[];
+    workQuestion: string;
+    workHint: string;
+    categories: { title: string; options: FormOption[] }[];
+    otherLabel: string;
+    otherPlaceholder: string;
+    error: string;
+  };
+
+  step4: {
+    title: string;
+    desc: string;
+    remoteQuestion: string;
+    selectPlaceholder: string;
+    scheduleLabel: string;
+    scheduleOptions: FormOption[];
+    shiftLabel: string;
+    shiftOptions: FormOption[];
+    startDate: FormField;
+    certificationsLabel: string;
+    agreeToContact: string;
+    emailAlerts: string;
+    emailAlertsNote: string;
+    notice: string;
+    error: string;
+    submit: string;
+  };
+}
+
 /** Pages qui ont leur propre bloc `seo` (clé `data.seo` des routes). */
-export type SeoPage = 'home' | 'about' | 'notFound';
+export type SeoPage = 'home' | 'about' | 'faq' | 'signin' | 'notFound';
 
 export interface SiteContent {
   /** Nom affiché de la langue, utilisé par le sélecteur (« Français », « English »). */
@@ -52,7 +130,17 @@ export interface SiteContent {
 
   signin: {
     seo: Seo;
+    title: string;
+    email: FormField;
+    password: FormField;
+    forgotPassword: string;
+    keepSignedIn: string;
+    submit: string;
+    or: string;
+    google: string;
   }
+
+  form: MultiStepFormContent;
 
   home: {
     seo: Seo;
@@ -107,6 +195,23 @@ export interface SiteContent {
 
       desc3: string
     }
+  };
+
+  faq: {
+    seo: Seo;
+    title: string;
+    lead: string;
+    categories: {
+      title: string;
+      items: { question: string; answer: string }[];
+    }[];
+    cta: {
+      title: string;
+      desc: string;
+      primary: LinkItem;
+      /** Libellé du lien e-mail (adresse lue dans `CompanyService`). */
+      contact: string;
+    };
   };
 
   notFound: {

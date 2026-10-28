@@ -36,6 +36,12 @@ const pages: Routes = [
     data: { seo: 'about' },
   },
   {
+    path: 'faq',
+    pathMatch: 'full',
+    loadComponent: () => import('./pages/faq/faq'),
+    data: { seo: 'faq' },
+  },
+  {
     path: '**',
     loadComponent: () => import('./pages/not-found/not-found'),
     data: { seo: 'notFound' },

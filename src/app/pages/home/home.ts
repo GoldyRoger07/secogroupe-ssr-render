@@ -40,7 +40,8 @@ export default class Home implements OnInit {
     {url: 'img/subsidiaries/03.png', size:'w-38'},
     {url: 'img/subsidiaries/04.png', size:'w-38'},
     {url: 'img/subsidiaries/05.png', size:'w-38'},
-    {url: 'img/subsidiaries/06.png', size:'w-38'}
+    {url: 'img/subsidiaries/06.png', size:'w-38'},
+    {url: 'seco-centers/logo-seco-response.png', size:'w-38'}
   ]
 
   constructor(){
@@ -137,6 +138,11 @@ export default class Home implements OnInit {
       cover: 'img/services/compressed/housekeeping1_500.webp'
     },
     {
+      name: 'Seco Response',
+      description: 'At Seco Response, we deliver professional, reliable, and people-focused customer support. With our skilled team and tailored solutions, we help businesses enhance customer...',
+      cover: 'seco-centers/friendly-call-center-team-at-work.webp'
+    },
+    {
       name: 'Janitorial',
       description: 'Deep cleaning, floor care (stripping, waxing, buffing), window cleaning, and waste management...',
       cover: 'img/services/new/compressed/janitorial_hospital_500.webp'
@@ -151,6 +157,7 @@ export default class Home implements OnInit {
       description: 'Elevate the experience for residents, tenants, and visitors with professional, hospitable, and highly effective concierge support...',
       cover: 'img/services/compressed/concierge_500.webp'
     }
+    
   ]
 
   responsiveOptions: any[] | undefined;

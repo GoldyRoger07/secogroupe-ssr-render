@@ -17,8 +17,8 @@ const BUBBLES_START_MS = 1300;
   styleUrl: './home.css',
 })
 export default class Home {
-  protected readonly language = inject(LanguageService);
-  protected readonly content = computed(() => this.language.content().home);
+ protected readonly language = inject(LanguageService);
+  protected readonly content = computed(() => this.language.content().home); 
 
   /** Passe à `true` une fois la page chargée : déclenche l'animation du hero (voir `home.css`). */
   protected readonly heroAnimated = signal(false);

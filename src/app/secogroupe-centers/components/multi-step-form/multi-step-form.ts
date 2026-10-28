@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
@@ -7,6 +7,7 @@ import {
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'cc-multi-step-form',
@@ -25,30 +26,17 @@ export class MultiStepForm{
 
   form: FormGroup;
 
-  languages = [
-  {
-    code: 'af',
-    name: 'English',
+  private readonly languageService = inject(LanguageService);
+
+  /** Textes du formulaire dans la langue courante. */
+  readonly text = computed(() => this.languageService.content().form);
+
+  languages = ['en', 'fr', 'es'].map(code => ({
+    code,
     selected: false,
     proficiency: '',
     primary: false
-  },
-  {
-    code: 'ak',
-    name: 'French',
-    selected: false,
-    proficiency: '',
-    primary: false
-  },
-  {
-    code: 'sq',
-    name: 'Spanish',
-    selected: false,
-    proficiency: '',
-    primary: false
-  },
- 
-];
+  }));
 
 
 
@@ -64,139 +52,6 @@ experience = {
 
 experienceError = false;
 
-
-technicalSupportOptions = [
-  'Account/password support',
-  'Connectivity troubleshooting',
-  'Hardware troubleshooting',
-  'Help-desk',
-  'Mobile-device support',
-  'Product support',
-  'Remote assistance',
-  'Software troubleshooting',
-  'Ticket management',
-  'Tier 1 support',
-  'Tier 2 support'
-];
-
-
-virtualAssistanceOptions = [
-  'Administrative assistance',
-  'Appointment management',
-  'Calendar management',
-  'CRM management',
-  'Data entry',
-  'Document preparation',
-  'Email management',
-  'Executive assistance',
-  'Follow-up',
-  'General assistance',
-  'Project coordination',
-  'Reports',
-  'Research',
-  'Travel management'
-];
-
-
-ecommerceOptions = [
-  'Amazon support',
-  'Buyer support',
-  'Inventory support',
-  'Marketplace support',
-  'Order tracking',
-  'Payment support',
-  'Product listing',
-  'Product-information support',
-  'Returns/refunds',
-  'Seller support',
-  'Shipping support',
-  'Shopify support'
-];
-
-
-backOfficeOptions = [
-  'Application processing',
-  'Claims processing',
-  'Content moderation',
-  'Data entry/verification',
-  'Document processing',
-  'Email processing',
-  'Form review',
-  'Internet research',
-  'Order processing',
-  'Quality assurance',
-  'Records/database management'
-];
-
-
-customerSupportOptions = [
-  'Appointment scheduling',
-  'Billing support',
-  'Complaint resolution',
-  'Customer success',
-  'Email support',
-  'Escalation',
-  'Inbound customer service',
-  'Live-chat support',
-  'Order support',
-  'Outbound customer service',
-  'Phone support',
-  'Refund and return support',
-  'Retention',
-  'Social-media support'
-];
-
-
-salesOptions = [
-  'Appointment setting',
-  'Cold calling',
-  'Collections',
-  'Fundraising',
-  'Inbound sales',
-  'Lead generation',
-  'Outbound sales',
-  'Real-estate lead calling',
-  'Retention sales',
-  'Sales development',
-  'Surveys',
-  'Telesales',
-  'Upselling/cross-selling'
-];
-
-
-industryOptions = [
-  'Banking/financial services',
-  'Education',
-  'Government',
-  'Healthcare',
-  'Insurance',
-  'Legal intake',
-  'Logistics',
-  'Property management',
-  'Real estate',
-  'Retail',
-  'Telecommunications',
-  'Travel/hospitality',
-  'Utilities'
-];
-
-
-languageServicesOptions = [
-  'Community interpretation',
-  'Consecutive interpretation',
-  'Document translation',
-  'Legal interpretation',
-  'Localization',
-  'Medical interpretation',
-  'Over-the-phone interpretation',
-  'Proofreading',
-  'Subtitling',
-  'Transcription',
-  'Video interpretation',
-  'Website translation',
-  'Written translation'
-];
-
   constructor(private fb: FormBuilder) {
 
     this.form = this.fb.group({
@@ -205,7 +60,8 @@ languageServicesOptions = [
         firstName: ['', Validators.required],
         lastName: ['', Validators.required],
         email: ['', Validators.required],
-        phone: ['', Validators.required],
+        phone: [''],
+        country: ['', Validators.required],
       }),
 
       contactInfo: this.fb.group({
@@ -231,10 +87,15 @@ languageServicesOptions = [
   }
 
   return this.languages.filter(language =>
-    language.name
+    this.languageName(language.code)
       .toLowerCase()
       .includes(search)
   );
+}
+
+
+languageName(code: string): string {
+  return this.text().step2.languageNames[code] ?? code;
 }
 
 
